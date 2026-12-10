@@ -42,6 +42,8 @@ The system was built in Java on a custom distributed stack used in the course (F
 
 [Watch the demo video](docs/webpilot-demo.mp4)
 
+https://github.com/user-attachments/assets/7546af1d-92fc-4d5d-b957-35f4af5fc75a
+
 ## Features
 
 ### I'm Feeling Lucky
