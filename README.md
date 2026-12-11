@@ -1,6 +1,10 @@
 # WebPilot
 
-A cloud-based web search engine built as the final team project for CIS 5550 at the University of Pennsylvania. We designed it as an end-to-end pipeline: a distributed crawler gathers pages from the open web (honoring robots.txt and per-site rate limits), batch jobs write crawl content into a shared key-value store, and further jobs build an inverted index plus PageRank authority scores on top of that corpus. A ranking service combines TF-IDF with PageRank to answer queries, and a browser frontend talks to that API to serve results—highlighted snippets, infinite scrolling, empty states, and an **I'm Feeling Lucky** jump to the top hit.
+WebPilot is a cloud-based web search engine built as the final team project for CIS 5550 at the University of Pennsylvania. It was deployed on AWS EC2. We designed it as an end-to-end pipeline:
+1. A distributed crawler gathers pages from the open web (honoring robots.txt and per-site rate limits) and stores the crawl corpus in a shared key-value store.
+2. Further jobs build an inverted index plus PageRank authority scores on top of that corpus.
+3. A ranking service combines TF-IDF with PageRank to answer queries.
+4. A browser frontend talks to that API to serve results: highlighted snippets, infinite scrolling, empty states, and an **I'm Feeling Lucky** jump to the top hit.
 
 The system was built in Java on a custom distributed stack used in the course (Flame workers for parallel jobs and a partitioned KVS for storage). We split the work across crawl/index/PageRank jobs, the search/ranking server, and the UI, then wired them into one runnable pipeline so a query path goes from indexed documents all the way to the browser.
 
@@ -64,7 +68,7 @@ Result snippets highlight the query terms in bold so you can see why each page m
 
 ### Empty query prompt
 
-Submitting search with an empty box shows a prompt to fill in the field before running a query.
+Blocks empty submissions with a required-field prompt before a query can run.
 
 ![Home page prompting the user to fill out the search field](docs/screenshots/empty-query-prompt.png)
 
